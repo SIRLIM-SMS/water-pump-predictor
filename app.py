@@ -30,7 +30,8 @@ st.title("💧 Tanzania Water Pump Status Predictor")
 st.write(
     "Describe a water pump and the model predicts whether it is **functional**, "
     "**functional but needs repair**, or **non functional**. "
-    "Trained on 59,400 pumps from the Pump it Up dataset."
+    "Trained on 47,520 of the 59,400 pumps in the Pump it Up dataset"
+    "(the rest were kept aside to test the model)."
 )
 
 
@@ -100,7 +101,7 @@ if st.button("Predict pump status", type="primary"):
     probabilities = pd.Series(model.predict_proba(row_encoded)[0], index=model.classes_)
 
     colors = {"functional": "green", "functional needs repair": "orange", "non functional": "red"}
-    st.markdown(f"### Prediction: :{colors[prediction]}[{prediction}]")
+    st.markdown(f"### Prediction: :{colors.get(prediction, 'blue')}[{prediction}]")
     st.write("Model confidence for each outcome:")
     st.bar_chart(probabilities)
     st.caption(

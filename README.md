@@ -24,9 +24,10 @@ decide where to go first.
 3. Created a new feature, `pump_age` (year recorded minus year built).
 4. Split the data 80/20 with stratification to keep the class balance.
 5. Trained a Random Forest and compared settings. I used balanced class weights
-   so the model pays more attention to the rare "needs repair" class.
-6. Built a Streamlit app where users describe a pump and get a prediction.
-7. Reduced the model from 200 to 60 trees and compressed it (16 MB),
+   together with a larger minimum leaf size(`min_samples_leaf=2`) helped the
+   model find far more of the rare "needs repair" pumps.
+7. Built a Streamlit app where users describe a pump and get a prediction.
+8. Reduced the model from 200 to 60 trees and compressed it (16 MB),
    with the same accuracy (78.6%) and macro F1 (0.70).
    
    

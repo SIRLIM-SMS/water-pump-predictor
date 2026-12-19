@@ -26,6 +26,10 @@ decide where to go first.
 5. Trained a Random Forest and compared settings. I used balanced class weights
    so the model pays more attention to the rare "needs repair" class.
 6. Built a Streamlit app where users describe a pump and get a prediction.
+7. Reduced the model from 200 to 60 trees and compressed it (16 MB),
+   with the same accuracy (78.6%) and macro F1 (0.70).
+   
+   
 
 ## Results (validation set, 11,880 pumps)
 | Metric | Value |
@@ -36,7 +40,10 @@ decide where to go first.
 | Majority-class baseline accuracy | 54.3% |
 
 Trade-off: balancing the classes lowered overall accuracy by about 2 points
-but found far more of the pumps that need repair.
+but found far more of the pumps that need repair. 
+
+Note: these are validation metrics from one 80/20 split, and the final model
+was trained on 47,520 pumps (80% of the data).
 
 ## Run it locally
 ~~~bash

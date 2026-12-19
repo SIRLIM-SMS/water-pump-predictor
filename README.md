@@ -50,4 +50,4 @@ streamlit run app.py
 - `requirements.txt` - Python libraries
 
 ## Author
-_Your name_ - GitHub: SIRLIM-SMS
+_Salumu Mshana_ - GitHub: SIRLIM-SMS

@@ -3,7 +3,7 @@
 A machine learning web app that predicts whether a water pump in Tanzania is
 **functional**, **functional but needs repair**, or **non functional**.
 
-**Live demo:** _add your Streamlit link here_
+**Live demo:** https://tz-water-pump.streamlit.app/
 
 ## Why this project matters
 Thousands of water pumps across Tanzania break down, and communities lose access

@@ -57,5 +57,86 @@ streamlit run app.py
 - `pump_model.joblib` - the trained model and preprocessing information
 - `requirements.txt` - Python libraries
 
+## Project structure
+
+```
+water-pump-predictor/
+├── app.py                  Streamlit web app
+├── pump_model.joblib       Trained Random Forest model and preprocessing info
+├── pump_predictor/
+│   ├── __init__.py
+│   ├── predict.py          Prediction logic (shared by the app and the API)
+│   └── api.py              FastAPI REST API
+├── tests/
+│   ├── test_predict.py     Tests for the prediction logic
+│   └── test_api.py         Tests for the API
+├── requirements.txt
+└── README.md
+```
+
+The prediction logic lives in one place (`predict.py`) and is used by both the
+Streamlit app and the API, so they always give the same answer.
+
+## REST API
+
+Besides the web app, the model is available as a REST API built with FastAPI.
+
+Install the extra packages and start the server:
+
+```
+pip install fastapi uvicorn
+uvicorn pump_predictor.api:app --reload
+```
+
+Then open http://127.0.0.1:8000/docs for interactive documentation.
+
+| Endpoint | Method | What it does |
+|---|---|---|
+| `/health` | GET | Checks that the API is running |
+| `/regions` | GET | Lists the regions the model knows |
+| `/predict` | POST | Returns the predicted status and class probabilities |
+
+Example request body (every field is optional, missing ones use defaults):
+
+```json
+{"region": "Iringa", "quantity": "enough"}
+```
+
+Example response:
+
+```json
+{
+  "prediction": "functional",
+  "probabilities": {
+    "functional": 0.84,
+    "functional needs repair": 0.04,
+    "non functional": 0.12
+  }
+}
+```
+
+The API validates its input. Text fields only accept values the model was
+trained on (for `quantity`: `dry`, `enough`, `insufficient`, `seasonal`,
+`unknown`), and `construction_year` must be between 1960 and 2013. Invalid
+requests return a `422` error that lists the valid values.
+
+## Tests
+
+The project has 13 automated tests (7 for the prediction logic, 6 for the API).
+
+```
+pip install pytest httpx
+python -m pytest -v
+```
+
+## Limitations
+
+- Predictions reflect patterns in the data, not causes. For example, a pump
+  with an unknown water quantity was predicted non functional in a test with
+  default values.
+- Fields such as funder and installer use the most common value from the
+  training data.
+- This is a demo project, not an official assessment tool.
+
 ## Author
 _Salumu Mshana_ - GitHub: SIRLIM-SMS
